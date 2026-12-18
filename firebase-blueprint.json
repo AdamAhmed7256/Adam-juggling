@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Juggler profile, onboarding choices, unlocked skills, daily streak, and mission progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "goal": {
+          "type": "string",
+          "enum": ["basics", "tricks", "fitness", "records"]
+        },
+        "onboardingCompleted": {
+          "type": "boolean"
+        },
+        "selectedBallSkin": {
+          "type": "string",
+          "enum": ["fly_juggler", "tennis", "led", "classic", "fire", "rainbow"]
+        },
+        "streak": {
+          "type": "integer"
+        },
+        "lastPracticeDate": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "totalThrows": {
+          "type": "integer"
+        },
+        "totalMinutes": {
+          "type": "integer"
+        },
+        "unlockedSkills": {
+          "type": "array",
+          "description": "Array of unlocked skill IDs (max 30)."
+        },
+        "masteredSkills": {
+          "type": "array",
+          "description": "Array of mastered skill IDs (max 30)."
+        },
+        "dailyHistory": {
+          "type": "array",
+          "description": "Recent YYYY-MM-DD practice dates (max 60)."
+        },
+        "completedMissionsDate": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "completedMissionIds": {
+          "type": "array",
+          "description": "Completed mission IDs for completedMissionsDate (max 10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "level",
+        "goal",
+        "onboardingCompleted",
+        "selectedBallSkin",
+        "streak",
+        "lastPracticeDate",
+        "totalThrows",
+        "totalMinutes",
+        "unlockedSkills",
+        "masteredSkills",
+        "dailyHistory",
+        "completedMissionsDate",
+        "completedMissionIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PersonalRecord": {
+      "title": "PersonalRecord",
+      "description": "Personal record or logged attempt for a juggling trick.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trickId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trickName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "balls": {
+          "type": "integer"
+        },
+        "throws": {
+          "type": "integer"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["camera", "manual"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "achievedDate": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "trickId",
+        "trickName",
+        "balls",
+        "throws",
+        "source",
+        "note",
+        "achievedDate",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores each juggler's persistent onboarding profile, skill tree progress, daily streak, and active ball style."
+    },
+    "/users/{userId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/PersonalRecord" },
+      "description": "Stores personal record entries and camera throw-counter attempts owned by the user."
+    }
+  }
+}

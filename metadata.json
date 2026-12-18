@@ -1,0 +1,6 @@
+{
+  "name": "Adam juggling",
+  "description": "Mobile-first juggling coach featuring an interactive Juggling Lab simulator, Stick Man skill tree lessons, camera throw counter, daily streaks, and personal records.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
